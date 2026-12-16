@@ -253,9 +253,8 @@ textarea.field{resize:vertical;min-height:84px}
 "use strict";
 
 /* ------------------------------------------------------------------
-   Where answers go: the web-app URL of the Google Apps Script in
-   apps-script/Code.gs (it adds each response as a row in a Google Sheet
-   and answers {"ok":true}). While this is empty the page runs as a
+   Where answers go: the web-app URL of the Google Apps Script attached to
+   the responses sheet (it adds each response as a row and answers {"ok":true}). While this is empty the page runs as a
    preview: it shows a ribbon and saves nothing.
    ------------------------------------------------------------------ */
 var SUBMIT_URL = "https://script.google.com/macros/s/AKfycbzRsgE0O1OGKd0WyC0iDmKlgtk8eLWHHwPhC5ysTwXx2NICPXp5SW-q2mxnXHQZ66s/exec";
@@ -265,7 +264,7 @@ var DRAFT_KEY  = "pingo-survey-2-draft-v1";
 /* Question types: one (single choice) · many (several; optional `max`; optional `none` = index of the
    stand-alone answer) · text / input (free text, always optional). An answer is a plain string, or
    {t, d, icon} when it is shown as a card with a description.
-   Wording can be edited freely; keep each `id`, the sheet columns in apps-script/Code.gs follow it.
+   Wording can be edited freely; keep each `id`, the COLUMNS list in that Apps Script follows it.
    The comment above each question names the finding of the market research that it checks
    against our own audience. */
 var STEPS = [
