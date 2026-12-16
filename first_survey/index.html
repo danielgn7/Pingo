@@ -48,7 +48,7 @@ button,input,textarea{font:inherit}
       <span class="pill">פרויקט גמר HIT</span>
       <span class="brand-name">מסע חיפוש העבודה של הג'וניור</span>
     </div>
-    <span class="counter" id="counter" aria-live="polite">תחנה 1 מתוך 7</span>
+    <span class="counter" id="counter" aria-live="polite">דירוג פתיחה</span>
   </div>
 </header>
 
@@ -62,14 +62,14 @@ main{display:flex;flex-direction:column;gap:24px;padding-block:28px 56px}
 <main class="wrap">
   <section class="banner">
     <h1>מחקר משתמשים: בונים את מערכת החלומות לג'וניורים 🚀</h1>
-    <p>אנחנו סטודנטים למדעי המחשב ב־HIT, ובפרויקט הגמר שלנו אנחנו בונים פלטפורמה שמלווה ג'וניורים בחיפוש העבודה הראשון בהייטק, מקורות החיים ועד החוזה. לפני שמחליטים מה לבנות, חשוב לנו לשמוע ממך מה הכי תוקע בכל שלב ואיזה כלי באמת היה עוזר. מחכות לך 7 תחנות קצרות.</p>
+    <p>אנחנו סטודנטים למדעי המחשב ב־HIT, ובפרויקט הגמר שלנו אנחנו בונים פלטפורמה שמלווה ג'וניורים בחיפוש העבודה הראשון בהייטק, מקורות החיים ועד החוזה. לפני שמחליטים מה לבנות, חשוב לנו לשמוע ממך מה הכי תוקע בכל שלב ואיזה כלי באמת היה עוזר. מחכות לך 7 תחנות קצרות. אין חובה לענות על הכל: אפשר לדלג בין התחנות בחופשיות ולענות רק על מה שבא לך.</p>
   </section>
 
 <style>
 .timeline{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 12px 16px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
 .tl-scroll{overflow-x:auto;scrollbar-width:thin}
-.tl-track{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));min-width:620px;padding-bottom:4px}
-.tl-line{position:absolute;top:22px;inset-inline:calc(100% / 14);height:4px;border-radius:4px;background:var(--line)}
+.tl-track{position:relative;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));min-width:780px;padding-bottom:4px}
+.tl-line{position:absolute;top:22px;inset-inline:calc(100% / 18);height:4px;border-radius:4px;background:var(--line)}
 .tl-fill{display:block;height:100%;width:0;border-radius:4px;background:var(--accent);transition:width var(--ease)}
 .tl-step{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:4px 4px 0;background:none;border:0;cursor:pointer;color:var(--muted);border-radius:12px}
 .tl-dot{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:16px;background:var(--surface);border:2px solid #cbd5e1;color:var(--muted);transition:transform var(--ease),background var(--ease),border-color var(--ease),color var(--ease),box-shadow var(--ease)}
@@ -79,18 +79,21 @@ main{display:flex;flex-direction:column;gap:24px;padding-block:28px 56px}
 .tl-step.active .tl-dot{background:var(--accent);border-color:var(--accent);color:#fff;transform:scale(1.12);box-shadow:0 8px 18px -4px rgba(79,70,229,.55)}
 .tl-step.active .tl-label{color:var(--accent);font-weight:700}
 .tl-step:hover .tl-dot{border-color:var(--accent)}
+.tl-dot svg{width:18px;height:18px}
 </style>
-  <nav class="timeline" aria-label="ציר התחנות">
+  <nav class="timeline" aria-label="ציר השאלון">
     <div class="tl-scroll" id="tlScroll">
       <div class="tl-track" id="tlTrack">
         <div class="tl-line" aria-hidden="true"><span class="tl-fill" id="tlFill"></span></div>
-        <button type="button" class="tl-step active" id="tl-0"><span class="tl-dot">1</span><span class="tl-label">כתיבת קו״ח</span></button>
+        <button type="button" class="tl-step active" id="tl-rank"><span class="tl-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h10M5 17h6"/></svg></span><span class="tl-label">דירוג קושי</span></button>
+        <button type="button" class="tl-step" id="tl-0"><span class="tl-dot">1</span><span class="tl-label">כתיבת קו״ח</span></button>
         <button type="button" class="tl-step" id="tl-1"><span class="tl-dot">2</span><span class="tl-label">ניהול גרסאות</span></button>
         <button type="button" class="tl-step" id="tl-2"><span class="tl-dot">3</span><span class="tl-label">מודיעין חברות</span></button>
         <button type="button" class="tl-step" id="tl-3"><span class="tl-dot">4</span><span class="tl-label">שיחת HR</span></button>
         <button type="button" class="tl-step" id="tl-4"><span class="tl-dot">5</span><span class="tl-label">ראיון טכני</span></button>
         <button type="button" class="tl-step" id="tl-5"><span class="tl-dot">6</span><span class="tl-label">הפקת לקחים</span></button>
         <button type="button" class="tl-step" id="tl-6"><span class="tl-dot">7</span><span class="tl-label">שכר וממליצים</span></button>
+        <button type="button" class="tl-step" id="tl-send"><span class="tl-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></span><span class="tl-label">שליחה</span></button>
       </div>
     </div>
   </nav>
@@ -139,6 +142,8 @@ textarea.field{resize:vertical;min-height:76px}
 .btn-secondary{background:#f1f5f9;color:var(--text);border-color:var(--line)}
 .btn-secondary:hover:not(:disabled){background:var(--line)}
 .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.nav .btn{white-space:nowrap}
+.nav .btn:only-child{margin-inline-start:auto}
 @media (max-width:640px){
   .card{padding:24px 20px}
   .opts.two{grid-template-columns:1fr}
@@ -146,6 +151,29 @@ textarea.field{resize:vertical;min-height:76px}
   .st-title{font-size:22px}
   .nav{flex-wrap:wrap}.nav .btn{flex:1 1 150px;padding-inline:14px}
 }
+/* ranking card */
+.rk-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.rk-row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 14px;border-radius:12px;background:var(--field);border:1.5px solid var(--line);color:var(--ink);font-size:15.5px;font-weight:700;text-align:start;transition:transform var(--ease),border-color var(--ease),background var(--ease),box-shadow var(--ease)}
+button.rk-row{cursor:pointer}
+button.rk-row:hover{transform:translateY(-2px);border-color:#c7d2fe}
+.rk-row.ranked{background:var(--accent-soft);border-color:var(--accent);box-shadow:0 6px 16px -8px rgba(79,70,229,.35)}
+.rk-num{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;background:var(--surface);border:2px dashed #cbd5e1;color:var(--muted)}
+.ranked .rk-num{background:var(--accent);border:2px solid var(--accent);color:#fff}
+.rk-emoji{flex:none;font-size:20px}
+.rk-name{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.rk-tag{font-size:12px;font-weight:700;color:var(--accent);background:var(--surface);border:1px solid #c7d2fe;padding:0 8px;border-radius:999px}
+.rk-hint{flex:none;font-size:13px;font-weight:600;color:var(--muted)}
+.rk-ctl{flex:none;display:flex;gap:6px}
+.rk-btn{width:34px;height:34px;border-radius:10px;border:1px solid #c7d2fe;background:var(--surface);color:var(--accent);font-size:16px;font-weight:800;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background var(--ease),color var(--ease),opacity var(--ease)}
+.rk-btn:hover:not(:disabled){background:var(--accent);color:#fff}
+.rk-btn.x{color:var(--text);border-color:var(--line);font-size:13px}
+.rk-btn.x:hover:not(:disabled){background:var(--text);color:#fff}
+.rk-btn:disabled{opacity:.35;cursor:not-allowed}
+.rk-sep{margin-top:8px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.rk-foot{min-height:36px;margin-top:6px}
+.rk-foot .link-btn{margin-top:0;padding-inline:0}
+.link-btn[hidden]{display:none}
+@media (max-width:420px){.rk-row{gap:8px;padding-inline:10px}.rk-ctl{gap:4px}.rk-hint{display:none}}
 /* finish card */
 .finish{text-align:center;display:flex;flex-direction:column;align-items:center}
 .fin-icon{width:84px;height:84px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;font-size:38px}
@@ -155,8 +183,9 @@ textarea.field{resize:vertical;min-height:76px}
 .fin-form{width:100%;max-width:520px;margin-top:22px}
 .fin-form .field{margin-top:0;text-align:center}
 .fin-form .btn{width:100%;margin-top:14px;padding-block:14px;font-size:16.5px}
+.finish .fin-sum{font-size:14.5px;font-weight:700;color:var(--accent)}
+.fin-form .warn{margin-top:12px;text-align:start}
 .status{min-height:24px;margin-top:12px;font-size:14.5px;font-weight:700}
-.status.ok{color:var(--accent)}
 .status.bad{color:#b91c1c}
 .link-btn{margin-top:10px;background:none;border:0;color:var(--text);font-size:14.5px;font-weight:700;cursor:pointer;padding:6px 10px;border-radius:8px}
 .link-btn:hover{color:var(--accent)}
@@ -246,8 +275,9 @@ var ICON_SPARK = '<svg viewBox="0 0 24 24" fill="#4f46e5" aria-hidden="true"><pa
 
 /* ---------- state ---------- */
 var state = {
+  view: "rank",                 // "rank" | "station" | "finish"
   idx: 0,
-  view: "station",              // "station" | "finish"
+  rank: [],                     // station indexes, hardest first; may hold only some of them
   answers: STATIONS.map(function(){ return {f:[], t:null, note:""}; }),
   contact: "",
   send: "idle",                 // "idle" | "sending" | "sent" | "failed"
@@ -271,18 +301,22 @@ function loadDraft(){
       if (Number.isInteger(a.t) && a.t>=0 && a.t<s.t.length) state.answers[i].t = a.t;
       if (typeof a.note === "string") state.answers[i].note = a.note.slice(0,600);
     });
+    if (Array.isArray(d.rank)) d.rank.forEach(function(i){
+      if (Number.isInteger(i) && i>=0 && i<N && state.rank.indexOf(i) === -1) state.rank.push(i);
+    });
     if (typeof d.contact === "string") state.contact = d.contact.slice(0,120);
     if (typeof d.responseId === "string" && d.responseId) state.responseId = d.responseId;
   }catch(e){}
 }
 function saveDraft(){
-  try{ localStorage.setItem(DRAFT_KEY, JSON.stringify({answers:state.answers, contact:state.contact, responseId:state.responseId})); }catch(e){}
+  try{ localStorage.setItem(DRAFT_KEY, JSON.stringify({answers:state.answers, rank:state.rank, contact:state.contact, responseId:state.responseId})); }catch(e){}
 }
 function clearDraft(){ try{ localStorage.removeItem(DRAFT_KEY); }catch(e){} }
 
-function answered(i){ var a = state.answers[i]; return a.f.length > 0 || a.t !== null; }
-function firstMissing(upTo){ for (var i=0;i<upTo;i++){ if (!answered(i)) return i; } return -1; }
-function touched(){            // any edit after a successful send makes the response sendable again
+function filled(i){ var a = state.answers[i]; return a.f.length > 0 || a.t !== null || a.note.trim() !== ""; }
+function filledCount(){ var c = 0; for (var i=0;i<N;i++) if (filled(i)) c++; return c; }
+function hasAnything(){ return state.rank.length > 0 || filledCount() > 0; }
+function touched(){            // any edit after a send makes the response sendable again
   if (state.send === "sent" || state.send === "failed"){ state.send = "idle"; state.sendError = ""; }
   saveDraft();
 }
@@ -311,24 +345,30 @@ var stage = document.getElementById("stage");
 var counter = document.getElementById("counter");
 var tlFill = document.getElementById("tlFill");
 var tlScroll = document.getElementById("tlScroll");
-var tlSteps = STATIONS.map(function(_,i){ return document.getElementById("tl-"+i); });
-var warnEl = null;
+/* timeline nodes: 0 = ranking, 1..N = stations, N+1 = send */
+var tlNodes = [document.getElementById("tl-rank")]
+  .concat(STATIONS.map(function(_,i){ return document.getElementById("tl-"+i); }))
+  .concat([document.getElementById("tl-send")]);
+var LAST = N + 1;
 var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function pos(){ return state.view === "rank" ? 0 : state.view === "finish" ? LAST : state.idx + 1; }
 
 /* ---------- timeline + header ---------- */
 function updateChrome(){
-  var finish = state.view === "finish";
-  counter.textContent = finish ? "שלב השליחה" : ("תחנה " + (state.idx+1) + " מתוך " + N);
-  tlFill.style.width = (finish ? 100 : (state.idx/(N-1))*100) + "%";
-  tlSteps.forEach(function(btn,i){
-    var active = !finish && i === state.idx;
-    var done = !active && (finish || i < state.idx || answered(i));
+  var p = pos();
+  counter.textContent = p === 0 ? "דירוג פתיחה" : p === LAST ? "שלב השליחה" : ("תחנה " + p + " מתוך " + N);
+  tlFill.style.width = (p / LAST) * 100 + "%";
+  tlNodes.forEach(function(btn,k){
+    var active = k === p;
+    var has = k === 0 ? state.rank.length > 0 : k === LAST ? state.send === "sent" : filled(k-1);
     btn.classList.toggle("active", active);
-    btn.classList.toggle("done", done);
+    btn.classList.toggle("done", !active && has);
     if (active) btn.setAttribute("aria-current","step"); else btn.removeAttribute("aria-current");
-    btn.setAttribute("aria-label", "תחנה " + (i+1) + ": " + STATIONS[i].name + (active ? " (התחנה הנוכחית)" : answered(i) ? " (נענתה)" : ""));
+    var name = k === 0 ? "דירוג קושי" : k === LAST ? "שליחה" : ("תחנה " + k + ": " + STATIONS[k-1].name);
+    btn.setAttribute("aria-label", name + (active ? " (כאן עכשיו)" : has && k > 0 && k < LAST ? " (יש תשובות)" : ""));
   });
-  var cur = tlSteps[finish ? N-1 : state.idx];
+  var cur = tlNodes[p];
   var overflow = tlScroll.scrollWidth - tlScroll.clientWidth;
   if (overflow > 0){
     var left = cur.offsetLeft - (tlScroll.clientWidth - cur.offsetWidth)/2 - overflow;   // RTL: scrollLeft runs 0..-overflow
@@ -336,15 +376,7 @@ function updateChrome(){
   }
 }
 
-function showWarn(msg){
-  if (!warnEl) return;
-  warnEl.lastChild.textContent = msg;
-  warnEl.hidden = false;
-  warnEl.scrollIntoView({block:"nearest", behavior: reduceMotion ? "auto" : "smooth"});
-}
-function hideWarn(){ if (warnEl) warnEl.hidden = true; }
-
-/* ---------- navigation ---------- */
+/* ---------- navigation: free in every direction, nothing is required ---------- */
 function show(view, idx, opts){
   opts = opts || {};
   state.view = view;
@@ -356,44 +388,114 @@ function show(view, idx, opts){
     var head = stage.querySelector("h2");
     if (head) head.focus({preventScroll:true});
   }
-  if (opts.warn) showWarn(opts.warn);
+  if (view === "finish") getDb();
+}
+function goTo(p){
+  if (p === pos()) return;
+  if (p <= 0) show("rank"); else if (p >= LAST) show("finish"); else show("station", p-1);
+}
+tlNodes.forEach(function(btn,k){ btn.addEventListener("click", function(){ goTo(k); }); });
+
+function navRow(prevLabel, nextLabel){
+  var p = pos();
+  var prev = p === 0 ? null : h("button", {type:"button", class:"btn btn-secondary", id:"btnPrev"}, prevLabel);
+  var next = h("button", {type:"button", class:"btn btn-primary", id:"btnNext"}, nextLabel);
+  if (prev) prev.addEventListener("click", function(){ goTo(pos()-1); });
+  next.addEventListener("click", function(){ goTo(pos()+1); });
+  return h("div", {class:"nav"}, prev, next);
 }
 
-function goNext(){
-  if (!answered(state.idx)){
-    showWarn("כדי להמשיך צריך לבחור בתחנה הזו לפחות תסכול אחד או כלי אחד.");
-    return;
-  }
-  if (state.idx < N-1){ show("station", state.idx+1); return; }
-  goFinish();
-}
-function goFinish(){
-  var m = firstMissing(N);
-  if (m !== -1){
-    var msg = "לפני השליחה צריך לענות גם על התחנה הזו: לבחור לפחות תסכול אחד או כלי אחד.";
-    if (m === state.idx && state.view === "station") showWarn(msg); else show("station", m, {warn: msg});
-    return;
-  }
-  show("finish");
-  getDb();
-}
-function goPrev(){ if (state.idx > 0) show("station", state.idx-1); }
+/* ---------- ranking card ---------- */
+var rankList = null, rankReset = null;
 
-function jumpTo(i){
-  if (state.view === "station" && i === state.idx) return;
-  var from = state.view === "finish" ? N : state.idx;
-  if (i > from){
-    var m = firstMissing(i);
-    if (m !== -1){
-      showWarn(m === state.idx
-        ? "כדי לקפוץ קדימה צריך קודם לבחור כאן לפחות תסכול אחד או כלי אחד."
-        : "אי אפשר לקפוץ לשם עדיין: תחנה " + (m+1) + " (" + STATIONS[m].name + ") עוד לא נענתה.");
-      return;
+function renderRank(){
+  stage.className = "card";
+  stage.setAttribute("aria-label", "דירוג קושי");
+  stage.textContent = "";
+  stage.appendChild(h("div", {class:"st-head"},
+    h("div", {class:"st-emoji", "aria-hidden":"true"}, "🧗"),
+    h("div", null,
+      h("span", {class:"st-tag"}, "לפני שמתחילים"),
+      h("h2", {class:"st-title", tabindex:"-1"}, "מה הכי קשה בדרך?"))));
+  stage.appendChild(h("p", {class:"st-desc"}, "לפני שצוללים לתחנות, נשמח לדעת אילו שלבים בחיפוש העבודה הכי קשים לך. הדירוג עוזר לנו להבין במה להתמקד קודם."));
+  stage.appendChild(h("hr", {class:"rule"}));
+  rankList = h("div", {class:"rk-list", id:"rankList"});
+  rankReset = h("button", {type:"button", class:"link-btn", id:"rankReset"}, "איפוס הדירוג");
+  rankReset.addEventListener("click", function(){ state.rank = []; rankChanged("add:0"); });
+  stage.appendChild(h("div", {class:"q"},
+    h("h3", {class:"q-title"}, h("span", null, "דירוג השלבים, מהכי קשה להכי קל")),
+    h("p", {class:"q-hint"}, "לוחצים על שלב כדי להוסיף אותו לדירוג. מספר 1 הוא הכי קשה. אפשר לדרג רק חלק, ואפשר גם לדלג."),
+    rankList,
+    h("div", {class:"rk-foot"}, rankReset)));
+  stage.appendChild(navRow("", "לתחנה הראשונה ←"));
+  paintRank();
+}
+
+function rankChanged(focusKey){
+  var before = {};
+  Array.prototype.forEach.call(rankList.children, function(el){
+    if (el.dataset.st !== undefined) before[el.dataset.st] = el.getBoundingClientRect().top;
+  });
+  touched(); paintRank(); updateChrome();
+  Array.prototype.forEach.call(rankList.children, function(el){     // slide rows from where they were
+    var old = before[el.dataset.st];
+    if (old === undefined || reduceMotion || !el.animate) return;
+    var dy = old - el.getBoundingClientRect().top;
+    if (dy) el.animate([{transform:"translateY(" + dy + "px)"}, {transform:"none"}], {duration:300, easing:"ease"});
+  });
+  if (focusKey){
+    var parts = focusKey.split(":");
+    var row = rankList.querySelector('[data-st="' + parts[1] + '"]');
+    var target = row && (row.matches("button") ? row : (row.querySelector('[data-act="' + parts[0] + '"]:not(:disabled)') || row.querySelector("button:not(:disabled)")));
+    if (target) target.focus({preventScroll:true});
+  }
+}
+
+function rankBtn(act, i, label, text, disabled){
+  var b = h("button", {type:"button", class:"rk-btn" + (act === "remove" ? " x" : ""), "data-act":act, "aria-label":label, title:label, disabled:disabled}, text);
+  b.addEventListener("click", function(){
+    var r = state.rank.indexOf(i);
+    if (act === "remove") state.rank.splice(r,1);
+    else {
+      var to = act === "up" ? r-1 : r+1;
+      if (to < 0 || to >= state.rank.length) return;
+      state.rank[r] = state.rank[to]; state.rank[to] = i;
     }
-  }
-  show("station", i);
+    rankChanged(act + ":" + i);
+  });
+  return b;
 }
-tlSteps.forEach(function(btn,i){ btn.addEventListener("click", function(){ jumpTo(i); }); });
+
+function paintRank(){
+  rankList.textContent = "";
+  state.rank.forEach(function(i, r){
+    var s = STATIONS[i], last = state.rank.length - 1;
+    var name = h("span", {class:"rk-name"}, h("span", null, s.name),
+      r === 0 ? h("span", {class:"rk-tag"}, "הכי קשה") : null,
+      r === N-1 ? h("span", {class:"rk-tag"}, "הכי קל") : null);
+    rankList.appendChild(h("div", {class:"rk-row ranked", "data-st":String(i)},
+      h("span", {class:"rk-num"}, String(r+1)),
+      h("span", {class:"rk-emoji", "aria-hidden":"true"}, s.emoji),
+      name,
+      h("span", {class:"rk-ctl"},
+        rankBtn("up", i, "קשה יותר: להעלות את " + s.name, "↑", r === 0),
+        rankBtn("down", i, "קל יותר: להוריד את " + s.name, "↓", r === last),
+        rankBtn("remove", i, "להסיר את " + s.name + " מהדירוג", "✕", false))));
+  });
+  var rest = STATIONS.map(function(_,i){ return i; }).filter(function(i){ return state.rank.indexOf(i) === -1; });
+  if (state.rank.length && rest.length) rankList.appendChild(h("p", {class:"rk-sep"}, "עוד לא דורגו:"));
+  rest.forEach(function(i){
+    var s = STATIONS[i];
+    var row = h("button", {type:"button", class:"rk-row add", "data-st":String(i), "aria-label":"להוסיף את " + s.name + " לדירוג, מקום " + (state.rank.length+1)},
+      h("span", {class:"rk-num"}, "+"),
+      h("span", {class:"rk-emoji", "aria-hidden":"true"}, s.emoji),
+      h("span", {class:"rk-name"}, h("span", null, s.name)),
+      h("span", {class:"rk-hint"}, "מקום " + (state.rank.length+1)));
+    row.addEventListener("click", function(){ state.rank.push(i); rankChanged("remove:" + i); });
+    rankList.appendChild(row);
+  });
+  rankReset.hidden = state.rank.length === 0;
+}
 
 /* ---------- station card ---------- */
 function option(kind, id, group, text, checked, onChange){
@@ -432,7 +534,7 @@ function renderStation(){
       var at = a.f.indexOf(j);
       if (e.target.checked && at === -1) a.f.push(j);
       if (!e.target.checked && at !== -1) a.f.splice(at,1);
-      syncGroup(fGrid); hideWarn(); touched(); updateChrome();
+      syncGroup(fGrid); touched(); updateChrome();
     }));
   });
   stage.appendChild(h("div", {class:"q"},
@@ -444,7 +546,7 @@ function renderStation(){
   var tList = h("div", {class:"opts", role:"radiogroup", "aria-labelledby":"s"+n+"-q2"});
   s.t.forEach(function(text, j){
     tList.appendChild(option("radio", "s"+n+"-t"+(j+1), "s"+n+"-t", text, a.t === j, function(){
-      a.t = j; syncGroup(tList); hideWarn(); touched(); updateChrome();
+      a.t = j; syncGroup(tList); touched(); updateChrome();
     }));
   });
   stage.appendChild(h("div", {class:"q"},
@@ -455,20 +557,13 @@ function renderStation(){
   /* Q3 - optional note */
   var note = h("textarea", {class:"field", id:"s"+n+"-note", rows:"2", maxlength:"600", placeholder:NOTE_PLACEHOLDER});
   note.value = a.note;
-  note.addEventListener("input", function(){ a.note = note.value; touched(); });
+  note.addEventListener("input", function(){ a.note = note.value; touched(); updateChrome(); });
   stage.appendChild(h("div", {class:"q"},
     h("h3", {class:"q-title"}, h("label", {for:"s"+n+"-note"}, "יש מקרה ספציפי שקרה לך בשלב הזה שבא לך לשתף?")),
     h("p", {class:"q-hint"}, "לא חובה"),
     note));
 
-  warnEl = h("div", {class:"warn", role:"alert", hidden:true}, h("span", {"aria-hidden":"true"}, "⚠️"), h("span", null, ""));
-  stage.appendChild(warnEl);
-
-  var prev = h("button", {type:"button", class:"btn btn-secondary", id:"btnPrev", disabled: i === 0}, "→ תחנה קודמת");
-  var next = h("button", {type:"button", class:"btn btn-primary", id:"btnNext"}, i === N-1 ? "סיום ומעבר לשליחה 🎉" : "תחנה הבאה ←");
-  prev.addEventListener("click", goPrev);
-  next.addEventListener("click", goNext);
-  stage.appendChild(h("div", {class:"nav"}, prev, next));
+  stage.appendChild(navRow(i === 0 ? "→ חזרה לדירוג" : "→ תחנה קודמת", i === N-1 ? "סיום ומעבר לשליחה 🎉" : "תחנה הבאה ←"));
 }
 
 /* ---------- finish card ---------- */
@@ -476,7 +571,7 @@ var SEND_LABEL = {idle:"שליחת השאלון הסופי 🚀", sending:"שו�
 var finEls = null;
 
 function renderFinish(){
-  warnEl = null;
+  var sent = state.send === "sent";
   stage.className = "card finish";
   stage.setAttribute("aria-label", "שליחת השאלון");
   stage.textContent = "";
@@ -487,17 +582,26 @@ function renderFinish(){
   contact.addEventListener("input", function(){ state.contact = contact.value; touched(); paintSend(); });
   var btn = h("button", {type:"submit", class:"btn btn-primary", id:"btnSend"}, "");
   var status = h("p", {class:"status", id:"sendStatus", role:"status"}, "");
-  var form = h("form", {class:"fin-form", novalidate:true}, contact, btn, status);
+  var warn = h("div", {class:"warn", role:"alert", hidden:true}, h("span", {"aria-hidden":"true"}, "⚠️"),
+    h("span", null, "עוד לא סימנת שום דבר. אפשר לחזור לתחנות, לענות על מה שבא לך, ואז לשלוח."));
+  var form = h("form", {class:"fin-form", novalidate:true}, sent && !state.contact.trim() ? null : contact, btn, status, warn);
   form.addEventListener("submit", function(e){ e.preventDefault(); submit(); });
   var back = h("button", {type:"button", class:"link-btn", id:"btnBack"}, "→ חזרה לתחנות");
   back.addEventListener("click", function(){ show("station", N-1); });
 
-  stage.appendChild(h("div", {class:"fin-icon", "aria-hidden":"true"}, "🎯"));
-  stage.appendChild(h("h2", {tabindex:"-1"}, "כמעט סיימנו! נשאר רק ללחוץ על שליחה"));
-  stage.appendChild(h("p", null, "עברת על כל התחנות, ונשאר רק ללחוץ על שליחה. אפשר להשאיר פרטים כדי לקבל עדכון כשהמערכת תעלה לבטא, והמידע ישמש רק לצורכי הפרויקט האקדמי."));
+  var c = filledCount(), r = state.rank.length;
+  var summary = (c === 0 ? "עוד לא ענית על אף תחנה" : c === N ? "ענית על כל " + N + " התחנות" : "ענית על " + c + " מתוך " + N + " תחנות")
+    + (r ? " ודירגת " + (r === N ? "את כל השלבים" : r === 1 ? "שלב אחד" : r + " שלבים") : "") + ".";
+
+  stage.appendChild(h("div", {class:"fin-icon", "aria-hidden":"true"}, sent ? "🎉" : "🎯"));
+  stage.appendChild(h("h2", {tabindex:"-1"}, sent ? "תודה! התשובות שלך נשלחו" : "כמעט סיימנו! נשאר רק ללחוץ על שליחה"));
+  stage.appendChild(h("p", null, sent
+    ? "כל תשובה עוזרת לנו לבנות מערכת שבאמת תעזור לג'וניורים. אם השארת פרטים, נעדכן אותך כשהיא תעלה לבטא."
+    : "אין חובה לענות על הכל, אפשר לשלוח גם תשובות חלקיות. אפשר להשאיר פרטים כדי לקבל עדכון כשהמערכת תעלה לבטא, והמידע ישמש רק לצורכי הפרויקט האקדמי."));
+  if (!sent) stage.appendChild(h("p", {class:"fin-sum"}, summary));
   stage.appendChild(form);
   stage.appendChild(back);
-  finEls = {btn:btn, status:status, contact:contact, back:back};
+  finEls = {btn:btn, status:status, contact:contact, back:back, warn:warn};
   paintSend();
 }
 
@@ -506,11 +610,10 @@ function paintSend(){
   var s = state.send;
   finEls.btn.textContent = SEND_LABEL[s];
   finEls.btn.disabled = s === "sending" || s === "sent";
-  finEls.contact.disabled = s === "sending";
+  finEls.contact.disabled = s === "sending" || s === "sent";
   finEls.back.disabled = s === "sending";
-  finEls.status.className = "status" + (s === "sent" ? " ok" : s === "failed" ? " bad" : "");
-  finEls.status.textContent = s === "sent" ? "תודה! התשובות שלך התקבלו."
-    : s === "failed" ? state.sendError : "";
+  finEls.status.className = "status" + (s === "failed" ? " bad" : "");
+  finEls.status.textContent = s === "failed" ? state.sendError : "";
 }
 
 /* ---------- sending ---------- */
@@ -536,9 +639,11 @@ function getDb(){
 
 function buildPayload(){
   return {
-    v: 1,
+    v: 2,
     submittedAt: new Date().toISOString(),
     contact: state.contact.trim(),
+    ranking: state.rank.map(function(i){ return i+1; }),      // station numbers, hardest first
+    rankingNames: state.rank.map(function(i){ return STATIONS[i].name; }),
     answers: STATIONS.map(function(s,i){
       var a = state.answers[i];
       return {
@@ -570,10 +675,15 @@ function send(payload){
 
 function submit(){
   if (state.send === "sending" || state.send === "sent") return;
-  if (firstMissing(N) !== -1){ goFinish(); return; }
+  if (!hasAnything()){ finEls.warn.hidden = false; return; }
+  finEls.warn.hidden = true;
   state.send = "sending"; state.sendError = ""; paintSend();
   send(buildPayload()).then(function(){
-    state.send = "sent"; clearDraft(); paintSend();
+    state.send = "sent"; clearDraft();
+    if (state.view === "finish"){
+      renderFinish(); updateChrome();
+      var head = stage.querySelector("h2"); if (head) head.focus({preventScroll:true});
+    }
   }, function(err){
     var code = err && err.message;
     dbPromise = null;             // let "try again" ask for the database afresh
@@ -587,11 +697,11 @@ function submit(){
 
 /* ---------- boot ---------- */
 function render(){
-  if (state.view === "finish") renderFinish(); else renderStation();
+  if (state.view === "finish") renderFinish(); else if (state.view === "rank") renderRank(); else renderStation();
   updateChrome();
 }
 loadDraft();
-show("station", 0, {initial:true});
+show("rank", 0, {initial:true});
 })();
 </script>
 </body>
