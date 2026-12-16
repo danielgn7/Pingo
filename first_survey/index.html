@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מסע חיפוש העבודה של הג'וניור</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="שאלון מחקר משתמשים קצר על חיפוש עבודה של ג'וניורים בהייטק, פרויקט גמר במדעי המחשב ב־HIT.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: one centered 900px column - sticky header, intro banner, timeline, station card */
+  color-scheme:light;
+  --accent:#4f46e5; --accent-strong:#4338ca; --accent-deep:#312e81; --accent-soft:#eef2ff; --accent-pale:#e0e7ff;
+  --ink:#0f172a; --text:#475569; --muted:#94a3b8; --line:#e2e8f0; --surface:#fff; --field:#f8fafc;
+  --warn-bg:#fffbeb; --warn-line:#fde68a; --warn-ink:#92400e; --danger:#ef4444;
+  --font:"Assistant","Segoe UI","Arial Hebrew",Arial,sans-serif;
+  --ease:.3s ease;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:var(--font);color:var(--text);font-size:16px;line-height:1.6;
+  background:linear-gradient(135deg,#f8fafc 0%,#eef2ff 100%) fixed;background-color:#f8fafc}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{color:var(--ink);text-wrap:balance}
+button,input,textarea{font:inherit}
+.wrap{max-width:932px;margin:0 auto;padding:0 16px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding-block:10px}
+.brand{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;min-width:0}
+.pill{background:var(--accent);color:#fff;font-size:13px;font-weight:700;padding:3px 12px;border-radius:999px;white-space:nowrap}
+.brand-name{font-size:15px;font-weight:700;color:var(--ink)}
+.counter{font-size:14px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:4px 12px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
+</style>
+<header class="top">
+  <div class="wrap bar">
+    <div class="brand">
+      <span class="pill">פרויקט גמר HIT</span>
+      <span class="brand-name">מסע חיפוש העבודה של הג'וניור</span>
+    </div>
+    <span class="counter" id="counter" aria-live="polite">תחנה 1 מתוך 7</span>
+  </div>
+</header>
+
+<style>
+main{display:flex;flex-direction:column;gap:24px;padding-block:28px 56px}
+.banner{background:var(--accent-deep);color:#fff;border-radius:16px;padding:30px 34px;box-shadow:0 18px 40px -18px rgba(49,46,129,.55)}
+.banner h1{color:#fff;font-size:26px;font-weight:800;line-height:1.3}
+.banner p{color:var(--accent-pale);font-size:16.5px;margin-top:10px;max-width:68ch}
+@media (max-width:560px){.banner{padding:22px 20px}.banner h1{font-size:21px}}
+</style>
+<main class="wrap">
+  <section class="banner">
+    <h1>מחקר משתמשים: בונים את מערכת החלומות לג'וניורים 🚀</h1>
+    <p>אנחנו סטודנטים למדעי המחשב ב־HIT, ובפרויקט הגמר שלנו אנחנו בונים פלטפורמה שמלווה ג'וניורים בחיפוש העבודה הראשון בהייטק, מקורות החיים ועד החוזה. לפני שמחליטים מה לבנות, חשוב לנו לשמוע ממך מה הכי תוקע בכל שלב ואיזה כלי באמת היה עוזר. מחכות לך 7 תחנות קצרות.</p>
+  </section>
+
+<style>
+.timeline{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 12px 16px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.tl-scroll{overflow-x:auto;scrollbar-width:thin}
+.tl-track{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));min-width:620px;padding-bottom:4px}
+.tl-line{position:absolute;top:22px;inset-inline:calc(100% / 14);height:4px;border-radius:4px;background:var(--line)}
+.tl-fill{display:block;height:100%;width:0;border-radius:4px;background:var(--accent);transition:width var(--ease)}
+.tl-step{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:4px 4px 0;background:none;border:0;cursor:pointer;color:var(--muted);border-radius:12px}
+.tl-dot{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:16px;background:var(--surface);border:2px solid #cbd5e1;color:var(--muted);transition:transform var(--ease),background var(--ease),border-color var(--ease),color var(--ease),box-shadow var(--ease)}
+.tl-label{font-size:13px;font-weight:600;line-height:1.3;text-align:center;transition:color var(--ease)}
+.tl-step.done .tl-dot{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.tl-step.done .tl-label{color:var(--text)}
+.tl-step.active .tl-dot{background:var(--accent);border-color:var(--accent);color:#fff;transform:scale(1.12);box-shadow:0 8px 18px -4px rgba(79,70,229,.55)}
+.tl-step.active .tl-label{color:var(--accent);font-weight:700}
+.tl-step:hover .tl-dot{border-color:var(--accent)}
+</style>
+  <nav class="timeline" aria-label="ציר התחנות">
+    <div class="tl-scroll" id="tlScroll">
+      <div class="tl-track" id="tlTrack">
+        <div class="tl-line" aria-hidden="true"><span class="tl-fill" id="tlFill"></span></div>
+        <button type="button" class="tl-step active" id="tl-0"><span class="tl-dot">1</span><span class="tl-label">כתיבת קו״ח</span></button>
+        <button type="button" class="tl-step" id="tl-1"><span class="tl-dot">2</span><span class="tl-label">ניהול גרסאות</span></button>
+        <button type="button" class="tl-step" id="tl-2"><span class="tl-dot">3</span><span class="tl-label">מודיעין חברות</span></button>
+        <button type="button" class="tl-step" id="tl-3"><span class="tl-dot">4</span><span class="tl-label">שיחת HR</span></button>
+        <button type="button" class="tl-step" id="tl-4"><span class="tl-dot">5</span><span class="tl-label">ראיון טכני</span></button>
+        <button type="button" class="tl-step" id="tl-5"><span class="tl-dot">6</span><span class="tl-label">הפקת לקחים</span></button>
+        <button type="button" class="tl-step" id="tl-6"><span class="tl-dot">7</span><span class="tl-label">שכר וממליצים</span></button>
+      </div>
+    </div>
+  </nav>
+
+<style>
+.card{background:var(--surface);border-radius:20px;padding:40px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 16px 40px -20px rgba(15,23,42,.18);min-height:320px}
+.card.enter{animation:rise var(--ease)}
+@keyframes rise{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
+.st-head{display:flex;align-items:center;gap:16px}
+.st-emoji{flex:none;width:64px;height:64px;border-radius:16px;background:var(--accent-soft);display:grid;place-items:center;font-size:30px}
+.st-tag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:2px 10px;border-radius:999px}
+.st-title{font-size:24px;font-weight:800;line-height:1.25;margin-top:4px}
+.st-title:focus{outline:none}
+.st-desc{margin-top:18px;font-size:16.5px;max-width:68ch}
+.rule{border:0;border-top:1px solid var(--line);margin:26px 0}
+.q+.q{margin-top:32px}
+.q-title{display:flex;align-items:flex-start;gap:8px;font-size:18px;font-weight:700;line-height:1.4}
+.q-title svg{flex:none;width:22px;height:22px;margin-top:2px}
+.q-hint{font-size:13.5px;color:var(--muted);margin-top:2px;font-weight:600}
+.opts{display:grid;gap:12px;margin-top:14px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{position:relative;display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-radius:12px;background:var(--field);border:1.5px solid var(--line);color:var(--ink);font-size:14.5px;font-weight:600;line-height:1.5;cursor:pointer;transition:transform var(--ease),border-color var(--ease),background var(--ease),box-shadow var(--ease)}
+.opt:hover{transform:translateY(-2px);border-color:#c7d2fe}
+.opt.on{background:var(--accent-soft);border-color:var(--accent);box-shadow:0 6px 16px -6px rgba(79,70,229,.35)}
+.opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.mark{flex:none;width:20px;height:20px;margin-top:1px;background:var(--surface);border:2px solid #cbd5e1;display:grid;place-items:center;transition:background var(--ease),border-color var(--ease),box-shadow var(--ease)}
+.mark.box{border-radius:6px;color:#fff;font-size:13px;font-weight:800;line-height:1}
+.mark.dot{border-radius:50%}
+.mark.dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);transform:scale(0);transition:transform var(--ease)}
+.opt.on .mark.box{background:var(--accent);border-color:var(--accent)}
+.opt.on .mark.box::after{content:"✓"}
+.opt.on .mark.dot{border-color:var(--accent);box-shadow:0 0 0 3px #c7d2fe}
+.opt.on .mark.dot::after{transform:scale(1)}
+.opt input:focus-visible + .mark{outline:3px solid #a5b4fc;outline-offset:2px}
+.field{display:block;width:100%;margin-top:14px;padding:12px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;line-height:1.5;transition:border-color var(--ease),box-shadow var(--ease)}
+textarea.field{resize:vertical;min-height:76px}
+.field::placeholder{color:var(--muted);opacity:1}
+.field:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(79,70,229,.14)}
+.field:disabled{background:var(--field);color:var(--text)}
+.warn{display:flex;align-items:flex-start;gap:10px;margin-top:26px;padding:12px 16px;border-radius:12px;background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink);font-size:14.5px;font-weight:700}
+.warn[hidden]{display:none}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.btn{border:1px solid transparent;border-radius:12px;padding:12px 24px;font-size:15.5px;font-weight:700;cursor:pointer;transition:transform var(--ease),background var(--ease),box-shadow var(--ease),opacity var(--ease)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 22px -8px rgba(79,70,229,.6)}
+.btn-primary:hover:not(:disabled){background:var(--accent-strong);transform:translateY(-1px)}
+.btn-secondary{background:#f1f5f9;color:var(--text);border-color:var(--line)}
+.btn-secondary:hover:not(:disabled){background:var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+@media (max-width:640px){
+  .card{padding:24px 20px}
+  .opts.two{grid-template-columns:1fr}
+  .st-emoji{width:54px;height:54px;font-size:26px}
+  .st-title{font-size:22px}
+  .nav{flex-wrap:wrap}.nav .btn{flex:1 1 150px;padding-inline:14px}
+}
+/* finish card */
+.finish{text-align:center;display:flex;flex-direction:column;align-items:center}
+.fin-icon{width:84px;height:84px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;font-size:38px}
+.finish h2{font-size:24px;font-weight:800;margin-top:18px;line-height:1.3}
+.finish h2:focus{outline:none}
+.finish p{margin-top:10px;max-width:56ch;font-size:16.5px}
+.fin-form{width:100%;max-width:520px;margin-top:22px}
+.fin-form .field{margin-top:0;text-align:center}
+.fin-form .btn{width:100%;margin-top:14px;padding-block:14px;font-size:16.5px}
+.status{min-height:24px;margin-top:12px;font-size:14.5px;font-weight:700}
+.status.ok{color:var(--accent)}
+.status.bad{color:#b91c1c}
+.link-btn{margin-top:10px;background:none;border:0;color:var(--text);font-size:14.5px;font-weight:700;cursor:pointer;padding:6px 10px;border-radius:8px}
+.link-btn:hover{color:var(--accent)}
+</style>
+  <section class="card" id="stage" aria-label="תחנה נוכחית"></section>
+</main>
+
+<script>
+(function(){
+"use strict";
+
+/* Where answers go: SUBMIT_URL is the Google Apps Script web app (apps-script/Code.gs in this repo)
+   that appends each response as a row in a Google Sheet. It must answer {"ok":true}. */
+var SUBMIT_URL = "https://script.google.com/macros/s/AKfycbwP_k-9YrsFSORIrtaPrzVtU5mgu5h7Vg4p2_r8VQp0SPTfMfbEYUnbGHHnWCXwuJ49/exec";
+var DRAFT_KEY = "junior-journey-draft-v1";
+var NOTE_PLACEHOLDER = "למשל: ישבתי שבוע שלם רק על לנסח פרויקט גמר...";
+
+var STATIONS = [
+  {name:"כתיבת קו״ח", emoji:"📄",
+   desc:"השלב שבו מנסים לתרגם תואר אקדמי, פרויקטים וניסיון התחלתי למסמך אחד שצריך לעבור סינון אוטומטי (ATS).",
+   f:["לא ברור איך לגרום לפרויקטים מהתואר להיראות כמו ניסיון הנדסי מוכח",
+      "אין לי מושג אילו מילות מפתח מערכות ה־ATS של החברות מחפשות",
+      "ספק האם הפורמט והעיצוב שלי מקצועיים מספיק ונקיים",
+      "מרגיש/ה שקורות החיים שלי נראים בדיוק כמו של כל שאר בוגרי התואר"],
+   t:["סורק קו״ח חכם שנותן ציון התאמה אמיתי מול תיאור משרה ומציע מילות מפתח",
+      "משדרג ניסוחים ב־AI שהופך תיאור פרויקט לאקדמי־מקצועי שמרשים מגייסים",
+      "מחולל תבניות קו״ח נקיות שנבנו מראש לעבור מערכות סינון אוטומטיות"]},
+  {name:"ניהול גרסאות", emoji:"🗂️",
+   desc:"כשמתחילים להגיש לעשרות משרות שונות ומנסים לעקוב איזה קו״ח נשלח ולאן.",
+   f:["שולח/ת את אותו קובץ גנרי לכל המשרות כי מתיש להתאים כל פעם מחדש",
+      "יש לי כמה גרסאות שונות על המחשב ואני מתבלבל/ת מה שלחתי לאן",
+      "הולך/ת לאיבוד במעקב – לא זוכר/ת איפה אני נמצא/ת בתהליך מול כל חברה",
+      "לוקח המון זמן למלא טופסי הגשה ידניים חוזרים ונשנים בכל אתר קריירה"],
+   t:["ניהול גרסאות חכם (כמו Git לקו״ח) שמייצר ושומר אוטומטית גרסה לכל משרה",
+      "לוח בקרה אישי (CRM משרות) שמרכז את הסטטוס מול כל חברה וחברה במקום אקסל",
+      "התאמה בקליק: הדבקת לינק למשרה וקבלה מיידית של קו״ח מותאמים"]},
+  {name:"מודיעין חברות", emoji:"🏢",
+   desc:"הרגע שבו חברה חוזרת אליך, ואת/ה מנסה להבין במהירות מי הם, מה הם עושים ועל איזה תפקיד מדובר.",
+   f:["מתקשרים אליי פתאום מחברה ואני לא זוכר/ת מה הם עושים או למה שלחתי להם",
+      "אין לי מושג ברור מה הטק־סטאק המרכזי שהחברה הזו משתמשת בו בפועל",
+      "לוקח זמן רב לחקור כל חברה לפני שיחה כדי לא להיראות חסר/ת מושג",
+      "חסר מקום אחד שמרכז כמו 'טיקט' את כל המידע על המשרה והחברה יחד"],
+   t:["כרטיס משרה דמוי 'טיקט' שמרכז אוטומטית תקציר על החברה, המוצר והטכנולוגיות",
+      "התרעת פופ־אפ חכמה לטלפון שמציגה לי מי מתקשר ומה חשוב לדעת עליהם מיד",
+      "תקציר אישי מותאם למשרה שמזכיר לי בדיוק למה הקו״ח שלי התאימו לשם"]},
+  {name:"שיחת HR", emoji:"📞",
+   desc:"הטלפון המפתיע מהמגייסת והשאלה המלחיצה: 'אז ספרי קצת על עצמך ולמה את רוצה לעבוד אצלנו?'",
+   f:["קופא/ת או מתפזר/ת כשמתקשרים אלי בהפתעה באמצע יום עמוס",
+      "לא יודע/ת איך לענות נכון על שאלות מכשילות כמו ציפיות שכר ראשוניות",
+      "חווה Ghosting תמידי לאחר שליחת קו״ח בלי להגיע אפילו לשלב הטלפוני",
+      "מתקשה לספר על עצמי בצורה שיווקית וקצרה שתתפוס את האוזן"],
+   t:["סימולטור AI קולי שמדמה שיחת סינון פתאומית ונותן פידבק על הביטחון",
+      "דף עזר קופץ שמציג מול העיניים את פרטי החברה והתפקיד תוך כדי שיחה",
+      "בונה נאום מעלית (Pitch) אישי שמנוסח במיוחד לפרופיל שלי"]},
+  {name:"ראיון טכני", emoji:"💻",
+   desc:"שאלות אלגוריתמים, מבני נתונים, שאלות System Design או מעבר מעמיק על הפרויקטים שלך.",
+   f:["נלחץ/ת ומתקשה לחשוב ולהסביר את הפתרון בקול רם מול מראיין בשידור חי",
+      "הפער הגדול בין תרגילי בית לבין סיטואציית ראיון חיה ולחוצה",
+      "לא ברור אילו נושאים עיקריים כדאי לחרוש לקראת חברה ספציפית",
+      "נתקע/ת באמצע שאלה קשה ולא יודע/ת איך לבקש הכוונה בלי לאבד נקודות"],
+   t:["מראיין AI קולי אינטראקטיבי שמתרגל איתי Live Coding ומכוון אותי בזמן אמת",
+      "סימולציית ראיון על הפרויקט האישי שלי מתוך ניתוח ה־GitHub שלי",
+      "תוכנית הכנה ממוקדת לפי הדרישות המדויקות בתיאור המשרה"]},
+  {name:"הפקת לקחים", emoji:"📊",
+   desc:"קבלת מייל דחייה או יציאה מראיון בהרגשה שמשהו התפספס, בלי לדעת מה בדיוק לתקן לפעם הבאה.",
+   f:["מקבל/ת תשובות שליליות גנריות בלי שום פידבק אמיתי לשיפור",
+      "מרגיש/ה שחוזר/ת על אותן טעויות מראיון לראיון בלי עקומת שיפור",
+      "שוכח/ת את השאלות הקשות שנשאלתי שנייה אחרי שיצאתי מהחדר",
+      "ירידת מוטיבציה ותסכול מצטבר אחרי סבב דחיות ממושך"],
+   t:["תחקירן AI אישי: שיחת סיכום קצרה מיד אחרי הראיון שמתעדת את השאלות שנשאלתי",
+      "דשבורד אנליטיקס שמזהה דפוסים מדויקים (איפה נופלים רוב הראיונות שלי)",
+      "יצירת משימות חיזוק אוטומטיות לנושאים שבהם התקשיתי בראיון האחרון"]},
+  {name:"שכר וממליצים", emoji:"💎",
+   desc:"הרגע שבו צריך לנהל משא ומתן על השכר, לספק ממליצים מנוסים ולסגור את החוזה בביטחון.",
+   f:["פחד לבקש שכר גבוה מדי שיגרום לחברה לוותר עליי, או נמוך מדי",
+      "לחץ בשלב הממליצים – את מי לבקש, איך לפנות אליהם בלי להציק, ואיך לוודא שיתנו פידבק טוב",
+      "טבלאות השכר ברשת כלליות מדי ולא מותאמות לפרופיל האמיתי שלי כג'וניור",
+      "חוסר ניסיון מוחלט בניהול משא ומתן וקריאת תנאי חוזה ראשונים"],
+   t:["אלגוריתם שווי שוק חכם המחשב טווח מדויק לפי מוסד, ממוצע ופרויקטים",
+      "ניהול ממליצים חכם: תבניות פנייה אוטומטיות, תיאום ציפיות ושמירת ההמלצות",
+      "סימולטור משא ומתן שמכין אותי לשיחת השכר מול ה־HR בצורה מקצועית"]}
+];
+var N = STATIONS.length;
+
+var ICON_FIRE = '<svg viewBox="0 0 24 24" fill="#ef4444" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>';
+var ICON_SPARK = '<svg viewBox="0 0 24 24" fill="#4f46e5" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 2v4M22 4h-4" stroke="#4f46e5" stroke-width="2" stroke-linecap="round"/></svg>';
+
+/* ---------- state ---------- */
+var state = {
+  idx: 0,
+  view: "station",              // "station" | "finish"
+  answers: STATIONS.map(function(){ return {f:[], t:null, note:""}; }),
+  contact: "",
+  send: "idle",                 // "idle" | "sending" | "sent" | "failed"
+  sendError: "",
+  responseId: newId()
+};
+
+function newId(){
+  try{ if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); }catch(e){}
+  return "r-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,10);
+}
+
+function loadDraft(){
+  try{
+    var d = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+    if (!d || !Array.isArray(d.answers) || d.answers.length !== N) return;
+    d.answers.forEach(function(a,i){
+      var s = STATIONS[i];
+      if (!a) return;
+      if (Array.isArray(a.f)) state.answers[i].f = a.f.filter(function(j){ return Number.isInteger(j) && j>=0 && j<s.f.length; });
+      if (Number.isInteger(a.t) && a.t>=0 && a.t<s.t.length) state.answers[i].t = a.t;
+      if (typeof a.note === "string") state.answers[i].note = a.note.slice(0,600);
+    });
+    if (typeof d.contact === "string") state.contact = d.contact.slice(0,120);
+    if (typeof d.responseId === "string" && d.responseId) state.responseId = d.responseId;
+  }catch(e){}
+}
+function saveDraft(){
+  try{ localStorage.setItem(DRAFT_KEY, JSON.stringify({answers:state.answers, contact:state.contact, responseId:state.responseId})); }catch(e){}
+}
+function clearDraft(){ try{ localStorage.removeItem(DRAFT_KEY); }catch(e){} }
+
+function answered(i){ var a = state.answers[i]; return a.f.length > 0 || a.t !== null; }
+function firstMissing(upTo){ for (var i=0;i<upTo;i++){ if (!answered(i)) return i; } return -1; }
+function touched(){            // any edit after a successful send makes the response sendable again
+  if (state.send === "sent" || state.send === "failed"){ state.send = "idle"; state.sendError = ""; }
+  saveDraft();
+}
+
+/* ---------- small DOM helper ---------- */
+function h(tag, props){
+  var el = document.createElement(tag), k;
+  for (k in (props||{})){
+    var v = props[k];
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k === "for") el.htmlFor = v;
+    else if (k === "html") el.innerHTML = v;       // only for the constant icons above
+    else if (k === "checked" || k === "disabled" || k === "hidden" || k === "value") el[k] = v;
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (var i=2;i<arguments.length;i++){
+    var c = arguments[i];
+    if (c === null || c === undefined || c === false) continue;
+    el.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+  }
+  return el;
+}
+
+var stage = document.getElementById("stage");
+var counter = document.getElementById("counter");
+var tlFill = document.getElementById("tlFill");
+var tlScroll = document.getElementById("tlScroll");
+var tlSteps = STATIONS.map(function(_,i){ return document.getElementById("tl-"+i); });
+var warnEl = null;
+var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- timeline + header ---------- */
+function updateChrome(){
+  var finish = state.view === "finish";
+  counter.textContent = finish ? "שלב השליחה" : ("תחנה " + (state.idx+1) + " מתוך " + N);
+  tlFill.style.width = (finish ? 100 : (state.idx/(N-1))*100) + "%";
+  tlSteps.forEach(function(btn,i){
+    var active = !finish && i === state.idx;
+    var done = !active && (finish || i < state.idx || answered(i));
+    btn.classList.toggle("active", active);
+    btn.classList.toggle("done", done);
+    if (active) btn.setAttribute("aria-current","step"); else btn.removeAttribute("aria-current");
+    btn.setAttribute("aria-label", "תחנה " + (i+1) + ": " + STATIONS[i].name + (active ? " (התחנה הנוכחית)" : answered(i) ? " (נענתה)" : ""));
+  });
+  var cur = tlSteps[finish ? N-1 : state.idx];
+  var overflow = tlScroll.scrollWidth - tlScroll.clientWidth;
+  if (overflow > 0){
+    var left = cur.offsetLeft - (tlScroll.clientWidth - cur.offsetWidth)/2 - overflow;   // RTL: scrollLeft runs 0..-overflow
+    tlScroll.scrollTo({left: Math.max(-overflow, Math.min(0, left)), behavior: reduceMotion ? "auto" : "smooth"});
+  }
+}
+
+function showWarn(msg){
+  if (!warnEl) return;
+  warnEl.lastChild.textContent = msg;
+  warnEl.hidden = false;
+  warnEl.scrollIntoView({block:"nearest", behavior: reduceMotion ? "auto" : "smooth"});
+}
+function hideWarn(){ if (warnEl) warnEl.hidden = true; }
+
+/* ---------- navigation ---------- */
+function show(view, idx, opts){
+  opts = opts || {};
+  state.view = view;
+  if (typeof idx === "number") state.idx = idx;
+  render();
+  if (!opts.initial){
+    stage.classList.remove("enter"); void stage.offsetWidth; stage.classList.add("enter");
+    window.scrollTo({top:0, behavior: reduceMotion ? "auto" : "smooth"});
+    var head = stage.querySelector("h2");
+    if (head) head.focus({preventScroll:true});
+  }
+  if (opts.warn) showWarn(opts.warn);
+}
+
+function goNext(){
+  if (!answered(state.idx)){
+    showWarn("כדי להמשיך צריך לבחור בתחנה הזו לפחות תסכול אחד או כלי אחד.");
+    return;
+  }
+  if (state.idx < N-1){ show("station", state.idx+1); return; }
+  goFinish();
+}
+function goFinish(){
+  var m = firstMissing(N);
+  if (m !== -1){
+    var msg = "לפני השליחה צריך לענות גם על התחנה הזו: לבחור לפחות תסכול אחד או כלי אחד.";
+    if (m === state.idx && state.view === "station") showWarn(msg); else show("station", m, {warn: msg});
+    return;
+  }
+  show("finish");
+  getDb();
+}
+function goPrev(){ if (state.idx > 0) show("station", state.idx-1); }
+
+function jumpTo(i){
+  if (state.view === "station" && i === state.idx) return;
+  var from = state.view === "finish" ? N : state.idx;
+  if (i > from){
+    var m = firstMissing(i);
+    if (m !== -1){
+      showWarn(m === state.idx
+        ? "כדי לקפוץ קדימה צריך קודם לבחור כאן לפחות תסכול אחד או כלי אחד."
+        : "אי אפשר לקפוץ לשם עדיין: תחנה " + (m+1) + " (" + STATIONS[m].name + ") עוד לא נענתה.");
+      return;
+    }
+  }
+  show("station", i);
+}
+tlSteps.forEach(function(btn,i){ btn.addEventListener("click", function(){ jumpTo(i); }); });
+
+/* ---------- station card ---------- */
+function option(kind, id, group, text, checked, onChange){
+  var input = h("input", {type:kind, id:id, name:group, checked:checked});
+  var label = h("label", {class:"opt" + (checked ? " on" : ""), for:id},
+    input,
+    h("span", {class:"mark " + (kind === "checkbox" ? "box" : "dot"), "aria-hidden":"true"}),
+    h("span", null, text));
+  input.addEventListener("change", onChange);
+  return label;
+}
+function syncGroup(container){
+  Array.prototype.forEach.call(container.querySelectorAll(".opt"), function(l){
+    l.classList.toggle("on", l.querySelector("input").checked);
+  });
+}
+
+function renderStation(){
+  var i = state.idx, s = STATIONS[i], a = state.answers[i], n = i+1;
+  stage.className = "card";
+  stage.setAttribute("aria-label", "תחנה " + n + ": " + s.name);
+  stage.textContent = "";
+
+  stage.appendChild(h("div", {class:"st-head"},
+    h("div", {class:"st-emoji", "aria-hidden":"true"}, s.emoji),
+    h("div", null,
+      h("span", {class:"st-tag"}, "תחנה " + n + " בציר"),
+      h("h2", {class:"st-title", tabindex:"-1"}, s.name))));
+  stage.appendChild(h("p", {class:"st-desc"}, s.desc));
+  stage.appendChild(h("hr", {class:"rule"}));
+
+  /* Q1 - frustrations, multi choice */
+  var fGrid = h("div", {class:"opts two", role:"group", "aria-labelledby":"s"+n+"-q1"});
+  s.f.forEach(function(text, j){
+    fGrid.appendChild(option("checkbox", "s"+n+"-f"+(j+1), "s"+n+"-f", text, a.f.indexOf(j) !== -1, function(e){
+      var at = a.f.indexOf(j);
+      if (e.target.checked && at === -1) a.f.push(j);
+      if (!e.target.checked && at !== -1) a.f.splice(at,1);
+      syncGroup(fGrid); hideWarn(); touched(); updateChrome();
+    }));
+  });
+  stage.appendChild(h("div", {class:"q"},
+    h("h3", {class:"q-title", id:"s"+n+"-q1"}, h("span", {html:ICON_FIRE, style:"display:contents"}), h("span", null, "מה הכי מתסכל או תוקע אותך בשלב הזה?")),
+    h("p", {class:"q-hint"}, "אפשר לסמן כמה תשובות"),
+    fGrid));
+
+  /* Q2 - tool, single choice */
+  var tList = h("div", {class:"opts", role:"radiogroup", "aria-labelledby":"s"+n+"-q2"});
+  s.t.forEach(function(text, j){
+    tList.appendChild(option("radio", "s"+n+"-t"+(j+1), "s"+n+"-t", text, a.t === j, function(){
+      a.t = j; syncGroup(tList); hideWarn(); touched(); updateChrome();
+    }));
+  });
+  stage.appendChild(h("div", {class:"q"},
+    h("h3", {class:"q-title", id:"s"+n+"-q2"}, h("span", {html:ICON_SPARK, style:"display:contents"}), h("span", null, "איזה כלי במערכת הכי היה פותר לך את הבעיה כאן?")),
+    h("p", {class:"q-hint"}, "בחירה אחת"),
+    tList));
+
+  /* Q3 - optional note */
+  var note = h("textarea", {class:"field", id:"s"+n+"-note", rows:"2", maxlength:"600", placeholder:NOTE_PLACEHOLDER});
+  note.value = a.note;
+  note.addEventListener("input", function(){ a.note = note.value; touched(); });
+  stage.appendChild(h("div", {class:"q"},
+    h("h3", {class:"q-title"}, h("label", {for:"s"+n+"-note"}, "יש מקרה ספציפי שקרה לך בשלב הזה שבא לך לשתף?")),
+    h("p", {class:"q-hint"}, "לא חובה"),
+    note));
+
+  warnEl = h("div", {class:"warn", role:"alert", hidden:true}, h("span", {"aria-hidden":"true"}, "⚠️"), h("span", null, ""));
+  stage.appendChild(warnEl);
+
+  var prev = h("button", {type:"button", class:"btn btn-secondary", id:"btnPrev", disabled: i === 0}, "→ תחנה קודמת");
+  var next = h("button", {type:"button", class:"btn btn-primary", id:"btnNext"}, i === N-1 ? "סיום ומעבר לשליחה 🎉" : "תחנה הבאה ←");
+  prev.addEventListener("click", goPrev);
+  next.addEventListener("click", goNext);
+  stage.appendChild(h("div", {class:"nav"}, prev, next));
+}
+
+/* ---------- finish card ---------- */
+var SEND_LABEL = {idle:"שליחת השאלון הסופי 🚀", sending:"שולח נתונים...", sent:"נשלח בהצלחה! ✓", failed:"נסה שוב"};
+var finEls = null;
+
+function renderFinish(){
+  warnEl = null;
+  stage.className = "card finish";
+  stage.setAttribute("aria-label", "שליחת השאלון");
+  stage.textContent = "";
+
+  var contact = h("input", {class:"field", id:"contact", type:"text", maxlength:"120", autocomplete:"email", dir:"auto",
+    placeholder:"אימייל או טלפון (אופציונלי לחלוטין)", "aria-label":"אימייל או טלפון (אופציונלי לחלוטין)"});
+  contact.value = state.contact;
+  contact.addEventListener("input", function(){ state.contact = contact.value; touched(); paintSend(); });
+  var btn = h("button", {type:"submit", class:"btn btn-primary", id:"btnSend"}, "");
+  var status = h("p", {class:"status", id:"sendStatus", role:"status"}, "");
+  var form = h("form", {class:"fin-form", novalidate:true}, contact, btn, status);
+  form.addEventListener("submit", function(e){ e.preventDefault(); submit(); });
+  var back = h("button", {type:"button", class:"link-btn", id:"btnBack"}, "→ חזרה לתחנות");
+  back.addEventListener("click", function(){ show("station", N-1); });
+
+  stage.appendChild(h("div", {class:"fin-icon", "aria-hidden":"true"}, "🎯"));
+  stage.appendChild(h("h2", {tabindex:"-1"}, "כמעט סיימנו! נשאר רק ללחוץ על שליחה"));
+  stage.appendChild(h("p", null, "עברת על כל התחנות, ונשאר רק ללחוץ על שליחה. אפשר להשאיר פרטים כדי לקבל עדכון כשהמערכת תעלה לבטא, והמידע ישמש רק לצורכי הפרויקט האקדמי."));
+  stage.appendChild(form);
+  stage.appendChild(back);
+  finEls = {btn:btn, status:status, contact:contact, back:back};
+  paintSend();
+}
+
+function paintSend(){
+  if (!finEls || state.view !== "finish") return;
+  var s = state.send;
+  finEls.btn.textContent = SEND_LABEL[s];
+  finEls.btn.disabled = s === "sending" || s === "sent";
+  finEls.contact.disabled = s === "sending";
+  finEls.back.disabled = s === "sending";
+  finEls.status.className = "status" + (s === "sent" ? " ok" : s === "failed" ? " bad" : "");
+  finEls.status.textContent = s === "sent" ? "תודה! התשובות שלך התקבלו."
+    : s === "failed" ? state.sendError : "";
+}
+
+/* ---------- sending ---------- */
+function withTimeout(p, ms){
+  return new Promise(function(resolve, reject){
+    var t = setTimeout(function(){ reject(new Error("timeout")); }, ms);
+    Promise.resolve(p).then(function(v){ clearTimeout(t); resolve(v); }, function(e){ clearTimeout(t); reject(e); });
+  });
+}
+var dbPromise = null;
+function getDb(){
+  if (!dbPromise && window.claude && typeof window.claude.use === "function"){
+    /* each respondent writes one document of their own (responses/<their id>); only the owner and editors can read them */
+    dbPromise = Promise.resolve().then(function(){
+      return Promise.all([window.claude.use("db"), window.claude.use("user")]);
+    }).then(function(r){
+      if (!r[0] || !r[1]) return null;
+      return Promise.resolve(r[1].id()).then(function(id){ return id ? r[0].doc("responses/" + id) : null; });
+    }).catch(function(){ return null; });
+  }
+  return dbPromise;
+}
+
+function buildPayload(){
+  return {
+    v: 1,
+    submittedAt: new Date().toISOString(),
+    contact: state.contact.trim(),
+    answers: STATIONS.map(function(s,i){
+      var a = state.answers[i];
+      return {
+        station: i+1,
+        name: s.name,
+        frustrations: a.f.slice().sort().map(function(j){ return s.f[j]; }),
+        tool: a.t === null ? null : s.t[a.t],
+        note: a.note.trim()
+      };
+    })
+  };
+}
+
+function send(payload){
+  var p = getDb();
+  if (p){
+    return withTimeout(p, 20000).then(function(doc){
+      if (!doc) throw new Error("no-db");
+      return withTimeout(doc.set(payload), 20000);
+    });
+  }
+  if (SUBMIT_URL){
+    return withTimeout(fetch(SUBMIT_URL, {method:"POST", body:JSON.stringify(Object.assign({id:state.responseId}, payload))}), 20000)
+      .then(function(r){ if (!r.ok) throw new Error("http-" + r.status); return r.json(); })
+      .then(function(j){ if (!j || j.ok !== true) throw new Error("rejected"); });
+  }
+  return Promise.reject(new Error("no-target"));
+}
+
+function submit(){
+  if (state.send === "sending" || state.send === "sent") return;
+  if (firstMissing(N) !== -1){ goFinish(); return; }
+  state.send = "sending"; state.sendError = ""; paintSend();
+  send(buildPayload()).then(function(){
+    state.send = "sent"; clearDraft(); paintSend();
+  }, function(err){
+    var code = err && err.message;
+    dbPromise = null;             // let "try again" ask for the database afresh
+    state.send = "failed";
+    state.sendError = code === "no-target" ? "השליחה לא בוצעה: בדף הזה עדיין לא הוגדר יעד לשמירת התשובות."
+      : code === "no-db" ? "השליחה לא הצליחה: צריך להיות מחובר/ת עם הרשאת השתתפות בדף. התשובות שלך עדיין כאן."
+      : "השליחה לא הצליחה. התשובות שלך עדיין כאן, אפשר לנסות שוב.";
+    paintSend();
+  });
+}
+
+/* ---------- boot ---------- */
+function render(){
+  if (state.view === "finish") renderFinish(); else renderStation();
+  updateChrome();
+}
+loadDraft();
+show("station", 0, {initial:true});
+})();
+</script>
+</body>
+</html>
