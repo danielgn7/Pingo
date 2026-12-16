@@ -45,8 +45,7 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-l
 /* ===== top bar: brand, level track, counter ===== */
 .hud{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .hud-in{display:flex;align-items:center;gap:12px;min-height:60px}
-.brand{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap}
-.brand b{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:800}
+.brand{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:800;color:var(--ink);white-space:nowrap}
 .brand small{font-size:13px;font-weight:500;color:var(--hint)}
 .track{flex:1;display:flex;justify-content:center;align-items:center;gap:4px;list-style:none;padding:0}
 .lt{display:inline-flex;align-items:center;gap:7px;padding:4px;border:0;border-radius:999px;background:none;color:var(--hint);font-size:13px;font-weight:600;white-space:nowrap;transition:background .3s,color .3s}
@@ -63,7 +62,7 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-l
 .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .5s var(--ease)}
 .ribbon{background:var(--warn-bg);border-bottom:1px solid var(--warn-line);color:var(--warn-ink);font-size:13.5px;font-weight:600;text-align:center;padding:6px 16px}
 @media (min-width:760px){.lt{padding-inline:4px 10px}.lt .nm{display:inline}}
-@media (max-width:520px){.brand span{display:none}}
+@media (max-width:520px){.brand small{display:none}}
 
 main{padding-block:24px 56px}
 
@@ -210,7 +209,7 @@ textarea.field{resize:vertical;min-height:84px}
 
 <header class="hud">
   <div class="wrap hud-in">
-    <div class="brand"><b aria-hidden="true">פ</b><span>פינגו <small>· מחקר משתמשים</small></span></div>
+    <div class="brand"><span>פינגו <small>· מחקר משתמשים</small></span></div>
     <ol class="track" id="track" aria-label="שלבי השאלון"></ol>
     <span class="count" id="count" aria-live="polite">כ-3 דקות</span>
   </div>
@@ -276,11 +275,14 @@ var STEPS = [
       "מחפש/ת עכשיו משרה ראשונה אחרי התואר",
       "מצאתי משרה ראשונה בשנתיים האחרונות",
       "אחר"]},
-    {id:"field", type:"one", chips:true, q:"מה תחום הלימודים שלך?", opts:[
-      "מדעי המחשב או הנדסת תוכנה", "הנדסה אחרת או מדעים מדויקים", "תחום אחר"]},
-    /* "Israeli students" differentiator: part-time roles, degree projects as experience, already working in the field, earlier army or work experience */
+    {id:"field", type:"one", two:true, q:"מה תחום הלימודים שלך?", opts:[
+      "מדעי המחשב / הנדסת תוכנה",
+      "הנדסת חשמל / הנדסת מחשבים",
+      "מערכות מידע / הנדסת תעשייה וניהול",
+      "הנדסה אחרת / מדעים מדויקים"]},
+    /* where the experience comes from: personal projects, degree projects, a current job in the field, earlier army or work experience */
     {id:"student", type:"many", none:4, q:"מה מהבאים נכון לגביך?", hint:"אפשר לסמן כמה תשובות.", opts:[
-      "מחפש/ת משרה חלקית שמסתדרת עם הלימודים",
+      "צברתי ניסיון מפרויקטים אישיים",
       "רוב הניסיון שלי הוא פרויקטים מהתואר",
       "אני עובד/ת כרגע בתחום",
       "יש לי ניסיון קודם (מהצבא או מעבודה)",
