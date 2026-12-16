@@ -590,7 +590,7 @@ function renderFinish(){
   back.addEventListener("click", function(){ show("station", N-1); });
 
   var c = filledCount(), r = state.rank.length;
-  var summary = (c === 0 ? "עוד לא ענית על אף תחנה" : c === N ? "ענית על כל " + N + " התחנות" : "ענית על " + c + " מתוך " + N + " תחנות")
+  var summary = (c === 0 ? "עוד לא ענית על אף תחנה" : c === N ? "ענית על כל " + N + " התחנות" : c === 1 ? "ענית על תחנה אחת מתוך " + N : "ענית על " + c + " מתוך " + N + " תחנות")
     + (r ? " ודירגת " + (r === N ? "את כל השלבים" : r === 1 ? "שלב אחד" : r + " שלבים") : "") + ".";
 
   stage.appendChild(h("div", {class:"fin-icon", "aria-hidden":"true"}, sent ? "🎉" : "🎯"));
