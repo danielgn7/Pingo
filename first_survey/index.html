@@ -37,8 +37,11 @@ button{cursor:pointer}
 svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* ===== entry motion ===== */
-.a{animation:up .6s var(--ease) both;animation-delay:calc(var(--i,0) * 70ms)}
-@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.a{animation:up .9s var(--ease) both;animation-delay:calc(var(--i,0) * 110ms)}
+@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+/* slow drift for the cover; "translate"/"rotate" are separate from "transform", so hover and entry motion still work */
+.float{animation:drift var(--ft,7s) ease-in-out infinite alternate}
+@keyframes drift{to{translate:var(--fx,0px) var(--fy,-14px);rotate:var(--fr,0deg)}}
 @keyframes pop{from{opacity:0;transform:scale(.7) rotate(-4deg)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -53,7 +56,7 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-l
 .lt .nm{display:none}
 .lt:disabled{cursor:default;opacity:.55}
 .lt.seen{color:var(--accent)}
-.lt.seen i{background:var(--accent);border-color:var(--accent);color:#fff}
+.lt.seen i{background:var(--accent);border-color:var(--accent);color:#fff;animation:pop .6s var(--spring)}
 .lt.now{background:var(--ink);color:#fff;padding-inline:4px 12px;box-shadow:0 3px 0 rgba(15,23,42,.2)}
 .lt.now i{background:#fff;border-color:#fff;color:var(--ink)}
 .lt.now .nm{display:inline}
@@ -110,6 +113,7 @@ main{padding-block:24px 56px}
 .card h2:focus{outline:none}
 .lead{margin-top:10px;font-size:16.5px;max-width:60ch}
 .q{border:0;padding:0;margin:32px 0 0;min-width:0}
+.q,.nav{scroll-margin:84px 0 28px}       /* room for the sticky top bar when a question is scrolled into view */
 .q legend{padding:0;font-size:18px;font-weight:700;color:var(--ink);line-height:1.35}
 .q .n{display:inline-block;margin-inline-end:8px;font-size:12px;font-weight:700;color:var(--accent);background:var(--soft);border-radius:999px;padding:2px 9px;vertical-align:.15em;font-variant-numeric:tabular-nums}
 .q.miss .n{background:var(--warn-bg);color:var(--warn-ink);box-shadow:inset 0 0 0 1px var(--warn-line)}
@@ -175,6 +179,7 @@ textarea.field{resize:vertical;min-height:84px}
 .nav .btn:only-child{margin-inline-start:auto}
 
 /* ===== thank-you ===== */
+.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 .done{text-align:center}
 .seal{width:84px;height:84px;margin:0 auto;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:42px;box-shadow:0 0 0 10px var(--soft);animation:pop .6s var(--spring) both}
 .done h2{margin-top:26px}
@@ -221,7 +226,7 @@ textarea.field{resize:vertical;min-height:84px}
 
   <!-- ===== cover ===== -->
   <section class="cover" id="cover" aria-labelledby="coverTitle">
-    <span class="deco ring1"></span><span class="deco ring2"></span><span class="deco blob"></span>
+    <span class="deco ring1 float" style="--fx:18px;--fy:14px;--ft:9s"></span><span class="deco ring2 float" style="--fx:-14px;--fy:18px;--ft:8s"></span><span class="deco blob float" style="--fx:16px;--fy:-18px;--ft:7s"></span>
     <div>
       <span class="tag a">פרויקט גמר · מדעי המחשב ב-HIT</span>
       <h1 id="coverTitle" class="a" style="--i:1">בונים מערכת שמלווה את חיפוש העבודה הראשון בהייטק.<em>שלוש דקות שלך יכוונו אותנו.</em></h1>
@@ -235,10 +240,10 @@ textarea.field{resize:vertical;min-height:84px}
       <p class="fine a" style="--i:5">התשובות משמשות רק את פרויקט הגמר. אין שאלות חובה.</p>
     </div>
     <div class="fan a" style="--i:3" aria-hidden="true">
-      <div class="fc fc1"><svg class="i"><use href="#i-radar"/></svg><span>רדאר משרות</span></div>
-      <div class="fc fc2"><svg class="i"><use href="#i-cv"/></svg><span>התאמת קורות חיים</span></div>
-      <div class="fc fc3"><svg class="i"><use href="#i-track"/></svg><span>מעקב הגשות</span></div>
-      <div class="fc fc4"><svg class="i"><use href="#i-talk"/></svg><span>הכנה לראיון</span></div>
+      <div class="fc fc1 float" style="--fy:-14px;--fr:3deg;--ft:6s"><svg class="i"><use href="#i-radar"/></svg><span>רדאר משרות</span></div>
+      <div class="fc fc2 float" style="--fy:12px;--fr:-3deg;--ft:7.5s"><svg class="i"><use href="#i-cv"/></svg><span>התאמת קורות חיים</span></div>
+      <div class="fc fc3 float" style="--fy:13px;--fr:2.5deg;--ft:6.8s"><svg class="i"><use href="#i-track"/></svg><span>מעקב הגשות</span></div>
+      <div class="fc fc4 float" style="--fy:-12px;--fr:-3deg;--ft:8s"><svg class="i"><use href="#i-talk"/></svg><span>הכנה לראיון</span></div>
     </div>
   </section>
 
@@ -296,12 +301,12 @@ var STEPS = [
     {id:"responses", type:"one", chips:true, q:"כמה מהן הגיעו לפחות לשיחה עם מישהו מהחברה?", hint:"שיחת טלפון, מטלת בית או ראיון.", opts:[
       "אף אחת", "1 עד 2", "3 עד 8", "יותר מ-8"]},
     /* referrals: 40% reach an interview against 3%, yet about 1% of applications */
-    {id:"referrals", type:"one", q:"הפניה היא כשמישהו שעובד בחברה מעביר את קורות החיים שלך. מה הכי מתאר אותך?", opts:[
-      "רוב ההגשות שלי עוברות דרך הפניה",
-      "מבקש/ת הפניה כשיש לי מכר בחברה",
-      "הייתי רוצה, אבל אני לא מכיר/ה אנשים בחברות",
-      "הייתי רוצה, אבל לא נעים לי או שאני לא יודע/ת איך לבקש",
-      "לא חשבתי שזה משנה"]},
+    {id:"referrals", type:"one", q:"ביקשת פעם ממישהו שעובד בחברה להעביר לשם את קורות החיים שלך?", hint:"מה שנקרא הפניה, או \"חבר מביא חבר\".", opts:[
+      "כן, רוב ההגשות שלי עוברות ככה",
+      "כן, כשיש לי מכר בחברה",
+      "לא, כי אני לא מכיר/ה אנשים שעובדים בחברות",
+      "לא, כי לא נעים לי או שאני לא יודע/ת איך לבקש",
+      "לא, כי לא חשבתי שזה משנה"]},
     /* tailoring: 58% say it helps, 17% always do it, because of time or not knowing what to change */
     {id:"tailoring", type:"one", q:"איך את/ה שולח/ת קורות חיים?", opts:[
       "מתאים/ה אותם כמעט לכל משרה",
@@ -473,6 +478,13 @@ function touched(q, field){
   }
   chrome();
 }
+/* once a question is settled, scroll just enough for the next one (or the buttons) to show */
+function reveal(field){
+  var next = field.nextElementSibling;
+  while (next && next.hidden) next = next.nextElementSibling;
+  if (!next) return;
+  setTimeout(function(){ next.scrollIntoView({block:"nearest", behavior: reduceMotion ? "auto" : "smooth"}); }, 220);
+}
 function legend(q, num){
   return h("legend", null, num ? h("span", {class:"n"}, String(num)) : null, q.q,
     optional(q) ? h("span", {class:"opt-tag"}, "רשות") : null);
@@ -499,6 +511,7 @@ function choice(q, field){
         }
       }
       paint(); touched(q, field);
+      if (!many || (input.checked && (j === q.none || (q.max && state.a[q.id].length >= q.max)))) reveal(field);
     });
     box.appendChild(label);
     return {label:label, input:input};
@@ -519,8 +532,8 @@ function choice(q, field){
 
 function freeText(q){
   var el = q.type === "text"
-    ? h("textarea", {class:"field", rows:"3", maxlength:String(q.max), placeholder:q.placeholder, dir:"auto", "aria-label":q.q})
-    : h("input", {class:"field", type:"text", maxlength:String(q.max), placeholder:q.placeholder, dir:"auto", autocomplete:"email", "aria-label":q.q});
+    ? h("textarea", {class:"field", rows:"3", maxlength:String(q.max), placeholder:q.placeholder, dir:"rtl", "aria-label":q.q})
+    : h("input", {class:"field", type:"text", maxlength:String(q.max), placeholder:q.placeholder, dir:"rtl", autocomplete:"email", "aria-label":q.q});
   el.value = state.a[q.id];
   el.addEventListener("input", function(){ state.a[q.id] = el.value; touched(q); });
   return el;
@@ -633,6 +646,46 @@ function submit(){
     });
 }
 
+/* ---------- a short burst of confetti, in the page's own colours ---------- */
+function confetti(){
+  if (reduceMotion) return;
+  var c = document.createElement("canvas"), ctx = c.getContext && c.getContext("2d");
+  if (!ctx) return;
+  var W = window.innerWidth, H = window.innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  c.className = "confetti"; c.setAttribute("aria-hidden", "true");
+  c.width = W * dpr; c.height = H * dpr; ctx.scale(dpr, dpr);
+  document.body.appendChild(c);
+  var colors = ["#4f46e5", "#818cf8", "#c7d2fe", "#312e81", "#fbbf24", "#ffffff"];
+  var count = W < 600 ? 80 : 140, parts = [], i;
+  for (i = 0; i < count; i++){
+    var left = i % 2 === 0, angle = (left ? -Math.PI / 3 : -2 * Math.PI / 3) + (Math.random() - .5) * .9;
+    var speed = (W < 600 ? 9 : 13) + Math.random() * 9;
+    parts.push({x: left ? -10 : W + 10, y: H * .72, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+      w: 6 + Math.random() * 6, h: 8 + Math.random() * 8, rot: Math.random() * 6.3, vr: (Math.random() - .5) * .4,
+      color: colors[i % colors.length], round: i % 5 === 0, life: 0, max: 110 + Math.random() * 70});
+  }
+  var last = 0;
+  function frame(now){
+    var k = last ? Math.min((now - last) / 16.7, 3) : 1, alive = 0; last = now;
+    ctx.clearRect(0, 0, W, H);
+    for (var n = 0; n < parts.length; n++){
+      var p = parts[n];
+      if (p.life >= p.max) continue;
+      alive++;
+      p.life += k; p.vy += .32 * k; p.vx *= Math.pow(.985, k); p.vy *= Math.pow(.985, k);
+      p.x += p.vx * k; p.y += p.vy * k; p.rot += p.vr * k;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, (p.max - p.life) / 35));
+      ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.color;
+      if (p.round){ ctx.beginPath(); ctx.arc(0, 0, p.w / 2, 0, 6.3); ctx.fill(); }
+      else ctx.fillRect(-p.w / 2, -p.h / 2 * Math.abs(Math.cos(p.rot * 1.7)), p.w, p.h * Math.abs(Math.cos(p.rot * 1.7)));
+      ctx.restore();
+    }
+    if (alive) requestAnimationFrame(frame); else c.remove();
+  }
+  requestAnimationFrame(frame);
+}
+
 /* ---------- thank-you ---------- */
 function finish(preview){
   state.send = "sent";
@@ -659,6 +712,7 @@ function finish(preview){
     h("p", null, "כל משיב נוסף משפר את התמונה. אפשר לשלוח לו את השאלון."),
     h("div", {class:"share"}, copy, box)));
 
+  confetti();
   chrome();
   window.scrollTo({top:0, behavior: reduceMotion ? "auto" : "smooth"});
   stage.querySelector("h2").focus({preventScroll:true});
